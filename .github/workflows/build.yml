@@ -14,7 +14,7 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0   # full history and tags, so build.sh can run `git describe`
 
@@ -34,7 +34,7 @@ jobs:
           (cd dist && zip -r "$name.zip" "$name")
           echo "PKG=$name" >> "$GITHUB_ENV"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ env.PKG }}
           path: dist/${{ env.PKG }}/
