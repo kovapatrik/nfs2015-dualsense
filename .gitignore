@@ -1,0 +1,12 @@
+# build output
+/build/
+
+# research scratch: scan sessions, recordings, intermediate pointer chains
+/tools/work/
+
+# Python
+__pycache__/
+*.pyc
+
+# logs written by the plugin or tools
+*.log
