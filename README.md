@@ -23,8 +23,11 @@ verified: [docs/research.md](docs/research.md).
 - Need for Speed (2015), PC. Tested with the Steam version (`NFS16.exe`) under Proton on Linux,
   with Frosty mods (NFS15 Remastered, Handling Overhaul) loaded. Windows is untested.
 - A DualSense or DualSense Edge over USB or Bluetooth.
-- An ASI loader that calls the plugin's exported `InitializeASI`: the shared `dinput8.dll` loader
-  bundled with **TrueControllerFix** does. (Plain loaders that only load the DLL won't start it.)
+- **[TrueControllerFix](https://www.nexusmods.com/needforspeed2016/mods/155)** (required). The
+  game has no PlayStation controller support of its own: TrueControllerFix makes the DualSense
+  work in the game (input and PlayStation button prompts) and brings the shared `dinput8.dll`
+  ASI loader this plugin needs. The loader calls the plugin's exported `InitializeASI`; plain
+  ASI loaders that only load the DLL won't start it.
 - **Steam Input disabled** for the game (Properties → Controller → Disable Steam Input).
   Otherwise Steam hides the real controller behind a virtual Xbox pad.
 - On Linux: read/write access to the DualSense's `/dev/hidraw*` device (being in the `input`
@@ -32,12 +35,14 @@ verified: [docs/research.md](docs/research.md).
 
 ## Install
 
-1. Download the zip from the latest release and copy its `scripts` folder into the game folder
+1. Install [TrueControllerFix](https://www.nexusmods.com/needforspeed2016/mods/155) first and
+   check that the DualSense works in the game with Steam Input disabled.
+2. Download the zip from the latest release and copy its `scripts` folder into the game folder
    (next to `NFS16.exe`), or build the plugin yourself (see below) and copy
    `NFSDualSenseTriggers.asi` and [`config/NFSDualSenseTriggers.ini`](config/NFSDualSenseTriggers.ini)
    into the game's `scripts` folder.
-2. Keep the other `.asi` plugins and the shared `dinput8.dll` loader as they are.
-3. Start the game. `scripts/NFSDualSenseTriggers.log` shows whether the controller and the car
+3. Keep the other `.asi` plugins and the shared `dinput8.dll` loader as they are.
+4. Start the game. `scripts/NFSDualSenseTriggers.log` shows whether the controller and the car
    data were found.
 
 To uninstall, delete the two files, or set `Enabled=0` in the `.ini`.
@@ -70,7 +75,8 @@ data or to map new fields. See the docstring at the top of each script. Scratch 
 - Effect design informed by Gran Turismo 7, the F1 games, and the open-source Forza mods
   [ForzaDualSense](https://github.com/patmagauran/ForzaDualSense) and
   [HorizonHaptics](https://github.com/haritha99ch/HorizonHaptics).
-- The shared ASI loader and PlayStation controller support come from TrueControllerFix, a
+- PlayStation controller support and the shared ASI loader come from
+  [TrueControllerFix](https://www.nexusmods.com/needforspeed2016/mods/155), a
   separate mod that isn't part of this repository.
 
 ## License
