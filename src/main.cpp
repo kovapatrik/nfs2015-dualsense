@@ -8,7 +8,10 @@
 
 #include <windows.h>
 #include <setupapi.h>
+// Older MinGW-w64 headers (e.g. Ubuntu's) declare the HID API without C linkage.
+extern "C" {
 #include <hidsdi.h>
+}
 
 #include <cmath>
 #include <cstdarg>
