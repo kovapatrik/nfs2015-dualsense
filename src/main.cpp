@@ -47,7 +47,7 @@ void logf(const char* fmt, ...) {
 struct Config {
     int enabled = 1;
     // R2 / throttle
-    int throttleMin = 0;          // resistance (0-8) when barely accelerating
+    int throttleMin = 1;          // resistance (0-8) when barely accelerating
     int throttleMax = 4;          // resistance at throttleFullAccel
     int throttleFullAccel = 8;    // m/s^2 (~0.8 g)
     int wheelspin = 1;            // 0 off, 1 extra resistance (F1 style), 2 vibration
@@ -59,7 +59,7 @@ struct Config {
     int revLimiterStrength = 2;
     int revLimiterHz = 30;
     // L2 / brake
-    int brakeMin = 0;             // resistance (0-8) while rolling without braking
+    int brakeMin = 1;             // resistance (0-8) while rolling without braking
     int brakeMax = 7;             // resistance at brakeFullDecel
     int brakeFullDecel = 16;      // m/s^2 (NFS brakes reach ~-24 m/s^2)
     int brakeLock = 1;            // 0 off, 1 L2 stiffens when front wheels lock (F1 style), 2 ABS pulse
